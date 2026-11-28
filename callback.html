@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Orbit — возврат из банка</title>
+<style>
+  :root { --bg:#0D1520; --panel:#141F2E; --line:#24344A; --text:#DCE6F2; --muted:#8296AD; --primary:#1F4E8C; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.5 "Segoe UI", system-ui, sans-serif; }
+  main { max-width:640px; margin:12vh auto; padding:0 16px; }
+  h1 { font-weight:600; font-size:22px; margin:0 0 12px; }
+  p { color:var(--muted); margin:0 0 16px; }
+  textarea { width:100%; box-sizing:border-box; height:90px; background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:10px; font:13px Consolas, monospace; }
+  button { margin-top:10px; background:var(--primary); color:var(--text); border:0; border-radius:8px; padding:10px 18px; font:inherit; cursor:pointer; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Возвращаю в Orbit…</h1>
+  <p id="info">Эта страница ничего не хранит и никуда не отправляет. Она только передаёт ответ банка программе Orbit на этом компьютере.</p>
+  <div id="manual" class="hidden">
+    <p>Если Orbit не открылся сам, скопируй этот адрес и вставь его в Orbit.</p>
+    <textarea id="url" readonly></textarea>
+    <button id="copy" type="button">Скопировать</button>
+  </div>
+</main>
+<script>
+  (function () {
+    var q = window.location.search || "";
+    var box = document.getElementById("url");
+    box.value = window.location.href;
+    document.getElementById("copy").onclick = function () { box.select(); try { navigator.clipboard.writeText(box.value); } catch (e) { document.execCommand("copy"); } };
+    if (q.indexOf("code=") !== -1 || q.indexOf("error=") !== -1) {
+      setTimeout(function () { document.getElementById("manual").classList.remove("hidden"); }, 4000);
+      window.location.replace("http://127.0.0.1:8765/callback" + q);
+    } else {
+      document.querySelector("h1").textContent = "Orbit";
+    }
+  })();
+</script>
+</body>
+</html>
